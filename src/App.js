@@ -6,7 +6,7 @@ import About from './components/About';
 import Alert from './components/Alert';
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import {
-  BrowserRouter as Router,
+  HashRouter as Router,
   Routes,
   Route
 } from "react-router-dom";
