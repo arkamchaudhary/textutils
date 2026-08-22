@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Textform from './components/Textform';
-// import About from './components/About';
+import About from './components/About';
 import Alert from './components/Alert';
-// import {
-//   BrowserRouter as Router,
-//   Routes,
-//   Route
-// } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route
+} from "react-router-dom";
 
 function App() {
   const [mode, setMode] = useState('light');
@@ -21,12 +21,7 @@ function App() {
   }
 
   const changeTheme = (color) => {
-    const bgColors = {
-      // primary: '#042743',
-      // danger: '#58151c',
-      // success: '#0f3819',
-      // warning: '#664d03'
-    };
+    const bgColors = {};
     document.body.style.backgroundColor = bgColors[color] || 'white';
     showAlert(`${color.charAt(0).toUpperCase() + color.slice(1)} theme enabled`, "success");
     document.title = `TextUtils - ${color === 'primary' ? 'Dark Mode' : 'Custom Theme'}`;
@@ -50,22 +45,17 @@ function App() {
 
   return (
     <>
-      <Navbar title="TextUtils" mode={mode} toggleMode={toggleMode} changeTheme={changeTheme} />
-      <Alert alert={alert} />
-      
-      <div className="container my-3">
-        {/* Router aur About section yahan commented hai:
-        <Router>
+      <Router>
+        <Navbar title="TextUtils" mode={mode} toggleMode={toggleMode} changeTheme={changeTheme} />
+        <Alert alert={alert} />
+        
+        <div className="container my-3">
           <Routes>
-            <Route exact path="/about" element={<About />} />
+            <Route exact path="/about" element={<About mode={mode} />} />
             <Route exact path="/" element={<Textform showAlert={showAlert} heading="Enter the text to analyze" mode={mode} btnColor={btnColor} />} />
           </Routes>
-        </Router>
-        */}
-
-        {/* Direct Textform (Bina router ke) */}
-        <Textform showAlert={showAlert} heading="Enter the text to analyze" mode={mode} btnColor={btnColor} />
-      </div>
+        </div>
+      </Router>
     </>
   );
 }
